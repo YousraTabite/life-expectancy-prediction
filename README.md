@@ -79,3 +79,53 @@ The results show predictive relationships rather than proving that these factors
 
 - [World Bank – World Development Indicators](https://data.worldbank.org/)
 - [World Health Organization – Global Health Observatory](https://www.who.int/data/gho)
+
+
+---
+
+## Milestone 2: Classification
+
+For Milestone 2, I used classification models to predict life expectancy categories instead of predicting the exact number of years.
+
+I divided life expectancy into three categories:
+
+- **Low:** Less than 65 years
+- **Medium:** 65 to less than 75 years
+- **High:** 75 years or more
+
+I used the same economic and healthcare features from Milestone 1.
+
+### 3. classification.ipynb
+
+In this notebook, I started by loading the cleaned dataset and creating the three life expectancy categories. I used data from 2010 to 2015 for training, 2016 to 2017 for validation, and 2018 to 2019 for testing.
+
+I first trained a Decision Tree Classifier using GDP per capita, healthcare spending, drinking water access, and vaccination coverage.
+
+I then tried an SVM classifier using log GDP per capita and scaled features to see if I could improve the results.
+
+### Classification Model Comparison
+
+| Model | Validation Accuracy | Weighted F1 |
+|---|---:|---:|
+| Decision Tree | 0.776 | 0.773 |
+| SVM | 0.795 | 0.795 |
+
+The SVM performed a little better overall, especially when predicting the Medium category.
+
+### Final Classification Results
+
+I selected the SVM as my final model and tested it on the 2018–2019 data.
+
+- **Test Accuracy:** 79.6%
+- **Weighted F1-score:** 0.798
+- **Correct Predictions:** 293 out of 368
+
+The model did best on the High category based on F1-score, while the Medium category was still the hardest to predict.
+
+### What I Learned
+
+One thing I found interesting was that the SVM performed better than the decision tree, even though both models used the same four original indicators.
+
+I also learned that feature preparation matters. I used a log transformation for GDP per capita and standardized the features before training the SVM.
+
+Overall, Milestone 2 helped me understand how classification models work and how to compare their performance using accuracy, precision, recall, F1-scores, and confusion matrices.
