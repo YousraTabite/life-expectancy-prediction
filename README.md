@@ -129,3 +129,88 @@ One thing I found interesting was that the SVM performed better than the decisio
 I also learned that feature preparation matters. I used a log transformation for GDP per capita and standardized the features before training the SVM.
 
 Overall, Milestone 2 helped me understand how classification models work and how to compare their performance using accuracy, precision, recall, F1-scores, and confusion matrices.
+
+
+---
+
+## Milestone 3: Advanced Analysis
+
+### 4. advanced_analysis.ipynb
+
+In this notebook, I explored the dataset further using clustering, dimensional analysis, anomaly detection, Random Forest, and neural networks.
+
+I used the same dataset and features from the previous milestones to keep my results consistent.
+
+### Clustering
+
+I used K-Means clustering to group observations based on economic and healthcare indicators.
+
+After comparing different numbers of clusters, two clusters gave the best silhouette score of 0.422.
+
+The two clusters had average training life expectancies of 75.14 and 61.79 years. I found this interesting because the clusters were created without using life expectancy as an input.
+
+### Dimensional Analysis (PCA)
+
+I used Principal Component Analysis (PCA) to reduce the number of dimensions in my dataset.
+
+The first two principal components explained approximately 80.4% of the variation in the predictors.
+
+PCA helped me visualize the relationships between the features, although the regression model using all four features performed better than the model using only two principal components.
+
+### Visualization and Predictive Findings
+
+I created visualizations to better understand the clusters, prediction errors, and model performance.
+
+Using cluster averages to predict life expectancy gave a validation MAE of 4.306 years, compared to 6.690 years when using the overall training average.
+
+This suggests that grouping observations based on similar economic and healthcare conditions can provide useful information for prediction.
+
+### Anomalous Data
+
+I used Isolation Forest to identify unusual observations in the dataset. The model flagged 18 observations in the validation set.
+
+I also examined observations where the linear regression model made large prediction errors. Some interesting examples were Naoero and Ukraine in 2016.
+
+These differences could be related to factors that are not included in my dataset. I decided to keep these observations because unusual data does not necessarily mean incorrect data.
+
+### Advanced Regression Models
+
+| Model | Validation MAE | RMSE | R² |
+|---|---:|---:|---:|
+| Linear Regression | 2.918 | 3.757 | 0.776 |
+| Random Forest | 2.028 | 2.949 | 0.862 |
+| Neural Network | 2.366 | 3.149 | 0.843 |
+
+Random Forest performed the best on the validation set, followed by the neural network.
+
+### Advanced Classification Models
+
+| Model | Validation Accuracy | Weighted F1 |
+|---|---:|---:|
+| SVM | 0.795 | 0.795 |
+| Random Forest | 0.840 | 0.840 |
+| Neural Network | 0.787 | 0.786 |
+
+Random Forest also performed the best for classification, so I selected it for both final evaluations.
+
+### Final Model Results
+
+| Metric | Previous Milestones | Milestone 3 |
+|---|---:|---:|
+| Regression MAE | 2.892 | 2.069 |
+| Regression RMSE | 3.787 | 2.860 |
+| Regression R² | 0.771 | 0.869 |
+| Classification Accuracy | 79.6% | 81.5% |
+| Weighted F1-score | 0.798 | 0.815 |
+
+The Random Forest models improved both regression and classification compared to my previous models.
+
+The same test years were used in earlier milestones, so these results provide a historical comparison rather than a completely independent evaluation.
+
+### What I Learned
+
+One thing I found interesting during this milestone was that a more complicated model does not always give better results. I expected the neural network to perform better, but Random Forest worked better with this dataset and the settings I used.
+
+Clustering and PCA helped me understand patterns in the data, while anomaly detection helped me identify observations that were more difficult to predict.
+
+Overall, this project helped me understand how different machine learning techniques can be used to explore data and improve predictions. It also showed me that there are limitations to what we can predict using only four features.
