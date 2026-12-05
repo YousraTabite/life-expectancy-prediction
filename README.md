@@ -6,6 +6,17 @@ This project explores how economic and healthcare factors can be used to predict
 
 The project uses data from the World Bank, including health indicators sourced from WHO and UNICEF, covering the years 2010 to 2019.
 
+## Final Project Documentation
+
+This project was completed across three milestones. The notebooks contain the Python code, visualizations, and results from each stage of the analysis.
+
+For the final submission, I organized my work into four additional documents:
+
+- [Raw Data](RAW_DATA.md) - Where I found the data, how I collected it, and the original sources.
+- [Data Exploration](DATA.md) - Data cleaning, visualizations, transformations, clustering, and PCA.
+- [Technical Analysis](ANALYSIS.md) - Regression and classification models, results, comparisons, and limitations.
+- [Conclusions](CONCLUSIONS.md) - My main findings, what I learned, and possible improvements.
+
 ## Dataset
 
 The dataset includes the following variables:
@@ -214,3 +225,13 @@ One thing I found interesting during this milestone was that a more complicated 
 Clustering and PCA helped me understand patterns in the data, while anomaly detection helped me identify observations that were more difficult to predict.
 
 Overall, this project helped me understand how different machine learning techniques can be used to explore data and improve predictions. It also showed me that there are limitations to what we can predict using only four features.
+
+## Final Project Summary
+
+The Random Forest models gave me the best results overall.
+
+For regression, my final model had an R² of 0.869 and an MAE of 2.069 years. For classification, the final model achieved 81.5% accuracy and a weighted F1-score of 0.815.
+
+Compared to my first models, these results showed that trying different algorithms and preparing the data carefully helped improve predictions.
+
+The project also showed me that GDP per capita, healthcare spending, drinking water access, and vaccination coverage can provide useful information for estimating life expectancy. However, there are other factors that my dataset does not include, so the predictions are not perfect.
